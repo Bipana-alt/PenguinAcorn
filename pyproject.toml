@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acorn"
+version = "2.0.1"
+description = "A common framework for GNN4ITK"
+requires-python = ">=3.12"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = { text = "Apache License, Version 2.0" }
+authors = [{ name = "GNN4ITK Team", email = "atlas-sw-gnn-tracking@cern.ch" }]
+keywords = ["ATLAS", "track reconstruction", "graph networks", "machine learning"]
+
+# Core dependencies
+dependencies = [
+    "torch==2.8.0",
+    "tqdm",
+    "ipykernel",
+    "atlasify",
+    "trackml @ https://github.com/LAL/trackml-library/archive/refs/heads/master.tar.gz",
+    "networkx",
+    "seaborn",
+    "pyyaml",
+    "click",
+    "lightning",
+    "torch-geometric",
+    "numpy<2",
+    "uproot<=5.3.1",
+    "class-resolver",
+    "onnxruntime",
+    "onnx",
+    "MonkeyType",
+    "wandb",
+    "scikit-learn",
+    "numba",
+    "black==22.8.0",
+    "prefix_sum @ git+https://github.com/asnaylor/prefix_sum.git",
+    "frnn @ git+https://github.com/xju2/FRNN.git",
+]
+
+[project.optional-dependencies]
+# Extras for development and testing
+dev = [
+    "pytest",
+    "pytest-cov",
+]
+
+# GPU stack (requires NVIDIA index)
+gpu = [
+    "cudf-cu12",
+    "cugraph-cu12",
+]
+
+# PyTorch Geometric ecosystem — requires custom wheel index
+pyg = [
+    "pyg_lib",
+    "torch_scatter",
+    "torch_sparse",
+    "torch_cluster",
+    "torch_spline_conv",
+]
+
+[tool.uv]
+# extra indexes for PyG and NVIDIA GPU packages
+extra-index-url = [
+    "https://pypi.nvidia.com"
+]
+find-links = [
+    "https://data.pyg.org/whl/torch-2.8.0+cu128.html"
+]
+
+[project.urls]
+Homepage = "https://gitlab.cern.ch/gnn4itkteam/acorn"
+
+[project.scripts]
+g4i-train = "acorn.core.train_stage:main"
+g4i-infer = "acorn.core.infer_stage:main"
+g4i-eval = "acorn.core.eval_stage:main"
+acorn = "acorn.core.entrypoint_stage:cli"
+
+[tool.setuptools.packages.find]
+include = ["acorn", "acorn.*"]
+
+[tool.black]
+line-length = 88
+exclude = '(\.git|\.tox|\.venv|_build|build|dist|acorn\.egg-info|\.venv|docs|functorch)'
+target-version = ['py312']

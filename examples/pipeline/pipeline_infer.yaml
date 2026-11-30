@@ -1,0 +1,24 @@
+# Acorn configuration: pipe_infer.yaml
+stage:  pipe_line
+model: PipeLine
+debug: True
+time: True
+
+
+graph_construction: MetricLearning #ModuleMap #
+
+model_gnn: InteractionGNN2
+model_track: ConnectedComponents
+
+data_reader: data_reader
+module_map: module_map_infer
+gnn_infer: gnn_infer
+track_building: track_building_infer
+track_evaluation: track_building_eval
+
+metric_learning_stage_dir: MY_DATA_DIR/CTD_2023/metric_learning/
+filter_stage_dir: MY_DATA_DIR/CTD_2023/filter/
+gnn_stage_dir: MY_DATA_DIR/CTD_2023/gnn/
+stage_dir: MY_DATA_DIR/CTD_2023/pipeline/
+# Dataset parameters
+data_split: [0, 0, 10] # Number of [training, validation, testing] examples

@@ -1,0 +1,43 @@
+# Acorn configuration: pipe_infer.yaml
+stage: pipe_line
+model: PipeLine
+debug: True
+time: True
+input_dir: MY_DATA_DIR/ATLAS-P2-ITK-23-00-03_Rel.21.9/ttbar/module_map/
+stage_dir: MY_DATA_DIR/ATLAS-P2-ITK-23-00-03_Rel.21.9/ttbar/pipe/
+accelerator: gpu
+output_file: pipe_infer_A80G_rms_base.csv
+warmup_runs: 3
+
+infer_stages:
+  # - stage_type: graph_construction
+  #   model: PyModuleMap
+  #   config: /global/homes/a/alazar/acorn_yaml/examples/Rel_24/module_map_infer.yaml
+  - stage_type: edge_classifier
+    model: InteractionGNN2
+    config: /users/PLS0129/ysu0053/acorn_yaml/examples/acorn_2.0/gnn_infer_mm_2_rms.yaml
+    checkpoint: '/fs/ess/PLS0144/acorn_model_store/acorn_2.0/gnn/mean_rms_best-33897725-val_loss=0.000565-epoch=119 1.ckpt' 
+  # - stage_type: track_building
+  #   model: CCandWalk #ConnectedComponents
+  #   #config: /global/homes/a/alazar/acorn_yaml/examples/Rel_24/track_building_infer_mm.yaml
+  #   config: /global/homes/a/alazar/acorn_yaml/examples/Rel_24/track_building_walkthrough_speedup_infer.yaml
+eval_stages:
+  - stage_type: track_building
+    model: ConnectedComponents
+    config: /global/homes/a/alazar/acorn_yaml/examples/Rel_24/track_building_eval.yaml
+
+# Dataset parameters
+data_split: [0, 10, 0] # Number of [training, validation, testing] examples
+#hard_cuts:
+#  pt: [1000, .inf]
+
+amp_autocast: False
+torch_compile: False
+
+wandb: False
+project: acor_2.0_INFER
+
+
+#event_prefix: ""
+event_prefix: ttbar_uncorr_pu200_dumpv5_acorn2.0.0_module_map_meanrms # needed to run interactionGNN2 without modulemap
+hidden: 128
